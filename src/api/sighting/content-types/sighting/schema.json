@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sightings",
+  "info": {
+    "singularName": "sighting",
+    "pluralName": "sightings",
+    "displayName": "Sighting"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "bird": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::bird.bird",
+      "inversedBy": "sightings"
+    },
+    "dateObserved": {
+      "type": "date"
+    },
+    "location": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "weather": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "observerName": {
+      "type": "string"
+    },
+    "isPublic": {
+      "type": "boolean"
+    },
+    "blogs": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::blog.blog",
+      "mappedBy": "sightings"
+    },
+    "latitudeLongitude": {
+      "type": "json"
+    }
+  }
+}

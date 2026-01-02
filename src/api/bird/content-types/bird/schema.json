@@ -1,0 +1,91 @@
+{
+  "kind": "collectionType",
+  "collectionName": "birds",
+  "info": {
+    "singularName": "bird",
+    "pluralName": "birds",
+    "displayName": "Bird"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "commonName": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "commonName"
+    },
+    "scientificName": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string"
+    },
+    "shortDescription": {
+      "type": "text"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "size": {
+      "type": "string"
+    },
+    "habitat": {
+      "type": "string"
+    },
+    "iucnStatus": {
+      "type": "string"
+    },
+    "isFeatured": {
+      "type": "boolean"
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "gallery": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "callsAudio": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "sightings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::sighting.sighting",
+      "mappedBy": "bird"
+    },
+    "blogs": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::blog.blog",
+      "mappedBy": "birds"
+    },
+    "wikipediaTitle": {
+      "type": "string"
+    }
+  }
+}
